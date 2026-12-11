@@ -1,0 +1,175 @@
+/* Shared by the options page, the popup and the blocked page. Colours and
+   components after Snorkle's chrome (ui/style/base.css, bar.css,
+   panels.css): greyscale, light and dark. */
+:root {
+  --ground: #ffffff; --frame: #f4f4f4;
+  --fg: #171717; --muted: #8c8c8c; --faint: #d4d4d4; --line: #e8e8e8;
+  --g-wash: rgba(0, 0, 0, .063); --g-hover: rgba(0, 0, 0, .035);
+  --bar: var(--ground); --accent: var(--fg); --danger: var(--fg);
+  --field: var(--g-wash);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1c1c1c; --frame: #131313;
+    --fg: #ededed; --muted: #949494; --faint: #525252; --line: #333333;
+    --g-wash: rgba(255, 255, 255, .073); --g-hover: rgba(255, 255, 255, .045);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ground); color: var(--fg);
+  font: 15px/1.35 -apple-system, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+input, textarea { font: inherit; color: var(--fg); }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mono, .mono-inline { font-family: ui-monospace, Menlo, monospace; }
+.mono-inline { font-size: .92em; overflow-wrap: anywhere; }
+.spacer { flex: 1; }
+
+.button { padding: 9px 16px; border-radius: 9px; background: var(--field); }
+.button.primary { background: var(--accent); color: var(--bar); font-weight: 600; }
+.actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.list li.empty { border: 0; padding: 8px 4px; }
+
+.option { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.option > div { flex: 1; }
+.option-title { font-weight: 600; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.field input {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--field); padding: 8px 10px; font-size: 15px;
+}
+.seg { display: inline-flex; background: var(--field); border-radius: 8px; padding: 2px; }
+.seg button { font-size: 12px; padding: 4px 8px; border-radius: 6px; }
+.seg button[aria-pressed="true"] { background: var(--bar); font-weight: 600; }
+
+.settings-sub { margin: 20px 0 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+/* Modals. */
+.backdrop {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .25);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal {
+  width: min(520px, 100%); max-height: 100%; overflow-y: auto;
+  background: var(--ground); color: var(--fg); border-radius: 14px; border: 1px solid var(--line); padding: 20px;
+}
+.modal-head { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.modal-head h1 { margin: 0; font-size: 22px; flex: 1; }
+
+/* Toasts. */
+.toast {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70;
+  max-width: min(720px, calc(100% - 32px)); padding: 7px 14px; font-size: 13px;
+  background: var(--ground); border-radius: 12px; border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .07);
+}
+
+/* Settings → Blocked. */
+.blocked-add { display: flex; gap: 8px; margin-top: 12px; }
+.blocked-add input, .blocked-message {
+  flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--field);
+  padding: 8px 10px; font-size: 15px;
+}
+.blocked-add input { font-family: ui-monospace, Menlo, monospace; }
+.blocked-message { display: block; width: 100%; resize: vertical; }
+.blocked-msg { min-height: 1.2em; margin-top: 6px; }
+.blocked-list { margin-top: 4px; }
+.blocked-list li { gap: 8px; padding: 6px 0; }
+.blocked-list li.empty { border: 0; padding: 8px 0; }
+.blocked-list .pattern { flex: 1; min-width: 0; }
+.blocked-list .blocked-edit { padding: 6px 12px; font-size: 13px; }
+#unblock-edit { font-family: ui-monospace, Menlo, monospace; }
+
+/* Focus mode: its state in Settings → Blocked, and the modal that starts
+   it (for how long, or until when). */
+.focus-status .option-title { flex: 1; min-width: 0; }
+.focus-status .button { padding: 6px 12px; font-size: 13px; }
+.modal.focus-modal { width: min(440px, 100%); }
+.focus-modal .modal-head { margin-bottom: 4px; }
+.focus-seg { margin: 10px 0 12px; }
+.focus-seg button { font-size: 14px; padding: 6px 16px; }
+.focus-row { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.focus-num {
+  width: 3.2em; text-align: center; font-size: 18px; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--fg); padding: 7px 4px;
+}
+.focus-colon { font-size: 18px; font-weight: 600; }
+.focus-row .seg { margin-left: 6px; }
+.focus-ends { margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+.focus-ends.bad { color: var(--muted); font-weight: 400; }
+
+/* The passage modal: the text is greyed out and each letter turns solid
+   as it is typed; a wrong letter is shown inverted until it is deleted. */
+#unblock-modal { z-index: 60; }
+.modal.unblock { width: min(560px, 100%); }
+.unblock-for { margin: 0 0 12px; }
+.unblock-type { position: relative; border-radius: 10px; background: var(--field); padding: 14px 16px; cursor: text; }
+.unblock-type:focus-within { box-shadow: 0 0 0 2px var(--accent) inset; }
+.unblock-text { margin: 0; font-size: 17px; line-height: 1.55; white-space: pre-wrap; -webkit-user-select: none; user-select: none; }
+.unblock-text span { opacity: .3; transition: opacity .08s; }
+.unblock-text span.ok { opacity: 1; }
+.unblock-text span.bad { opacity: 1; background: var(--fg); color: var(--bar); border-radius: 2px; }
+.unblock-type:focus-within .unblock-text span.cur { box-shadow: -2px 0 0 var(--fg); animation: unblock-caret 1s steps(1) infinite; }
+@keyframes unblock-caret { 50% { box-shadow: none; } }
+/* The real input sits invisibly over the text so a tap anywhere on the
+   passage focuses it (and brings up the keyboard on iPhone and iPad).
+   16px keeps iOS from zooming. */
+.unblock-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; resize: none; border: 0; padding: 0;
+  font-size: 16px; color: transparent; background: transparent; caret-color: transparent; cursor: text;
+}
+.unblock-actions { margin-top: 14px; }
+
+/* The blocked page: the user's message in the middle of the tab. */
+body.page-blocked { min-height: 100vh; display: flex; }
+.notice.user-blocked {
+  flex: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px;
+}
+.notice.user-blocked h1 { font-size: 30px; max-width: 30ch; overflow-wrap: anywhere; margin: 0 0 8px; }
+.notice.user-blocked p { margin: 4px 0; max-width: 60ch; }
+.notice.user-blocked #notice-body:empty { display: none; }
+.notice.user-blocked #notice-detail { overflow-wrap: anywhere; font-size: 13px; }
+.notice .actions { margin-top: 24px; justify-content: center; }
+
+/* The options page. */
+body.page-options { background: var(--frame); }
+.options { max-width: 720px; margin: 0 auto; padding: 28px 24px 64px; }
+.options > h1 { margin: 0 0 4px; font-size: 26px; }
+.options section {
+  background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 16px;
+}
+.options section > h2 { margin: 0 0 8px; font-size: 17px; }
+.access { border-color: var(--fg) !important; }
+
+/* The popup (toolbar button). */
+body.page-popup { width: 340px; }
+.popup { padding: 14px 16px 16px; }
+.popup h1 { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.popup .site { margin: 2px 0 10px; }
+.popup .rows { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.popup .row {
+  display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); text-align: left; width: 100%;
+}
+.popup .row .label { flex: 1; }
+.popup .row .state { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.popup .row:disabled { opacity: .45; }
+.popup .msg { min-height: 1.2em; margin: 8px 0 0; }
+.popup .confirm { margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--field); }
+.popup .confirm p { margin: 0; }
+.popup .confirm .actions { margin-top: 10px; justify-content: flex-end; }
+.popup .focus-panel { margin-top: 10px; }
+.popup .focus-panel .actions { justify-content: flex-end; }
+.popup .focus-panel .actions { gap: 8px; }
+.popup .focus-panel .button { padding: 8px 12px; }

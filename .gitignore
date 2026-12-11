@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+# Xcode per-user state and builds (the generated project itself can be committed).
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/

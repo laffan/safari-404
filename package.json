@@ -1,0 +1,17 @@
+{
+  "name": "safari-404",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Safari web extension that blocks sites: always (Blocked) or while focus mode is on (Focus Blocked). The block list is ported from Snorkle.",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "e2e": "node --test tests/e2e.test.js",
+    "lint:manifest": "node -e \"JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))\"",
+    "psl": "node scripts/update-psl.mjs",
+    "icons": "node scripts/render-icons.mjs",
+    "package": "scripts/package-safari.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

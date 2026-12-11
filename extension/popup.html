@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-popup">
+  <div class="popup">
+    <h1 id="site">404</h1>
+    <p id="site-note" class="muted small site"></p>
+    <div class="rows">
+      <!-- Adds the site to Blocked (after a confirmation: unblocking means
+           typing out a passage). -->
+      <button id="block-site" class="row"><span class="label">Block This Site</span><span class="state">&#x2298;</span></button>
+      <button id="focus-block-site" class="row"><span class="label">Focus Block This Site</span><span class="state">&#x25F7;</span></button>
+      <button id="focus-btn" class="row" aria-expanded="false" aria-controls="focus-panel"><span class="label">Start Focus Mode…</span><span class="state"></span></button>
+      <button id="settings-btn" class="row"><span class="label">Settings…</span><span class="state"></span></button>
+    </div>
+    <div id="confirm" class="confirm" hidden>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-cancel" class="button">Cancel</button>
+        <button id="confirm-ok" class="button primary">Block</button>
+      </div>
+    </div>
+    <div id="focus-panel" class="focus-panel" hidden></div>
+    <p id="msg" class="msg muted small" role="status"></p>
+  </div>
+  <script src="core.js"></script>
+  <script src="ui.js"></script>
+  <script src="focus-ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

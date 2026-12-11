@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-blocked">
+  <!-- Shown instead of a blocked address: the user's message (Settings →
+       Blocked) in the middle, or focus mode's with when it ends. -->
+  <main id="notice" class="notice user-blocked">
+    <h1 id="notice-title"></h1>
+    <p id="notice-body"></p>
+    <p id="notice-detail" class="muted mono"></p>
+    <div class="actions">
+      <button id="notice-secondary" class="button">Go Back</button>
+    </div>
+  </main>
+  <script src="core.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

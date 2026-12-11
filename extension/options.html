@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-options">
+  <div class="options">
+    <h1>404</h1>
+    <p class="muted small">Blocks the sites you list in Safari: always (Blocked), or only while focus mode is on (Focus Blocked).</p>
+
+    <!-- Shown while Safari has not given the extension every website:
+         blocking only works on sites it may read. -->
+    <section id="access" class="access" hidden>
+      <h2>Allow 404 on every website</h2>
+      <p class="muted small">404 can only block sites Safari lets it see. On a Mac: Safari → Settings → Extensions → 404 → Edit Websites…, then set Other Websites to Allow. On iPhone and iPad: Settings → Apps → Safari → Extensions → 404, then set All Websites to Allow. To block in private windows too, also turn on Allow in Private Browsing there.</p>
+      <div class="actions"><button id="access-grant" class="button primary">Allow Every Website…</button><span id="access-msg" class="muted small" role="status"></span></div>
+    </section>
+
+    <!-- Settings → Blocked (Snorkle). Adding is immediate; changing or
+         removing a pattern means typing out the passage. -->
+    <section data-panel="blocked">
+      <h2>Blocked</h2>
+      <p class="muted small">Pages whose address matches a pattern do not open; the tab shows your message instead. Patterns are regular expressions, matched against the address without its scheme (the <span class="mono-inline">https</span> part) and without anything after a <span class="mono-inline">?</span>: <span class="mono-inline">reddit\.com</span> blocks all of Reddit, <span class="mono-inline">(^|\.)x\.com/</span> blocks x.com but not netflix.com, <span class="mono-inline">youtube\.com/shorts</span> blocks only Shorts. Adding is immediate. Changing or removing a pattern means typing out a passage, every time.</p>
+      <div class="blocked-add">
+        <input id="blocked-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
+               maxlength="300" placeholder="reddit\.com" aria-label="Address pattern to block">
+        <button id="blocked-add" class="button primary">Add</button>
+      </div>
+      <div id="blocked-msg" class="muted small blocked-msg" role="status"></div>
+      <ul id="blocked-list" class="list blocked-list"></ul>
+      <h3 class="settings-sub">Message</h3>
+      <textarea id="blocked-message" class="blocked-message" rows="2" maxlength="500" aria-label="Message shown in a blocked tab"></textarea>
+      <div class="muted small blocked-msg" id="blocked-message-state" role="status"></div>
+    </section>
+
+    <!-- Focus Blocked: blocked only while focus mode is on. -->
+    <section data-panel="focus">
+      <h2>Focus Blocked</h2>
+      <p class="muted small">Blocked only while focus mode is on (the 404 button in Safari’s toolbar → Start Focus Mode…, or Start… below), for up to 12 hours. Patterns work as above. Adding is immediate; while focus mode is on, changing or removing a pattern, or ending it early, means typing out the passage.</p>
+      <div class="option focus-status">
+        <div id="focus-status-text" class="option-title"></div>
+        <button id="focus-end" class="button">End Early…</button>
+        <button id="focus-start" class="button"></button>
+      </div>
+      <div class="blocked-add">
+        <input id="focus-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
+               maxlength="300" placeholder="reddit\.com" aria-label="Address pattern to block during focus mode">
+        <button id="focus-add" class="button primary">Add</button>
+      </div>
+      <div id="focus-msg" class="muted small blocked-msg" role="status"></div>
+      <ul id="focus-list" class="list blocked-list"></ul>
+    </section>
+  </div>
+
+  <!-- Changing or removing a pattern, or ending focus mode early. The
+       passage is typed out letter by letter over its greyed-out text (no
+       pasting, dictation or suggestions); only then can the pattern be
+       changed. -->
+  <div id="unblock-modal" class="backdrop" hidden>
+    <div class="modal unblock" role="dialog" aria-modal="true" aria-labelledby="unblock-pattern">
+      <p class="muted small unblock-for"><span id="unblock-for-label">Pattern </span><span id="unblock-pattern" class="mono-inline"></span></p>
+      <div id="unblock-step-type">
+        <div id="unblock-type" class="unblock-type">
+          <p id="unblock-text" class="unblock-text" aria-hidden="true"></p>
+          <textarea id="unblock-input" class="unblock-input" aria-label="Type the passage shown" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" rows="1"></textarea>
+        </div>
+        <div class="actions unblock-actions">
+          <span id="unblock-count" class="muted small" aria-live="polite"></span>
+          <span class="spacer"></span>
+          <button id="unblock-cancel" class="button">Cancel</button>
+          <button id="unblock-go" class="button primary" disabled>Edit/Remove URL</button>
+        </div>
+        <div id="unblock-msg-type" class="muted small blocked-msg" role="status"></div>
+      </div>
+      <div id="unblock-step-edit" hidden>
+        <label class="field">Pattern <input id="unblock-edit" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300"></label>
+        <div id="unblock-msg" class="muted small blocked-msg" role="status"></div>
+        <div class="actions unblock-actions">
+          <button id="unblock-remove" class="button">Remove</button>
+          <span class="spacer"></span>
+          <button id="unblock-cancel2" class="button">Cancel</button>
+          <button id="unblock-save" class="button primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Focus mode: for how long, or until when (focus-ui.js fills it). -->
+  <div id="focus-modal" class="backdrop" hidden>
+    <div class="modal focus-modal" role="dialog" aria-modal="true" aria-labelledby="focus-title">
+      <div class="modal-head"><h1 id="focus-title">Focus Mode</h1></div>
+      <div id="focus-chooser"></div>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="ui.js"></script>
+  <script src="focus-ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
