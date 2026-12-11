@@ -12,8 +12,7 @@
     "512": "images/icon-512.png"
   },
   "background": {
-    "scripts": ["psl.js", "core.js", "background.js"],
-    "persistent": false
+    "scripts": ["psl.js", "core.js", "background.js"]
   },
   "content_scripts": [
     {
@@ -29,8 +28,7 @@
     "default_icon": "images/toolbar-icon.svg"
   },
   "options_ui": {
-    "page": "options.html",
-    "open_in_tab": true
+    "page": "options.html"
   },
   "permissions": ["storage", "tabs", "webNavigation", "alarms", "activeTab"],
   "host_permissions": ["http://*/*", "https://*/*"],
